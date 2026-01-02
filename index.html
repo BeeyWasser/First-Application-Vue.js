@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  
+<head>
+    <meta charset="utf-8" />
+    <title>First Vue App</title>
+    
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3"></script>
+</head>
+  
+  
+  <body>
+    <div id="app">
+      <h1>Hello, {{ name.toUpperCase() }}!</h1> <!-- Returns the value of the variable in uppercase. -->
+    </div>
+  </body>
+
+
+   <script>
+    const { createApp, ref } = Vue;
+
+    const app = createApp({
+      setup() {
+        const name = ref("World");
+        window.nameRef = name; <!-- If you configure it in DevTools and assign a name to the window, for example, 'user', 'World' will change to 'user'.-->
+
+        return { name };
+      }
+    });
+
+    app.mount("#app");
+
+  </script>
+
+</html>
